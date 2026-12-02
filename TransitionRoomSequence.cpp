@@ -6,7 +6,7 @@
 #include "GameCamera.hpp"
 #include "Globals.hpp"
 
-TransitionRoomSequence::TransitionRoomSequence(GameManager* manager, TransitionBox* transition)
+TransitionRoomSequence::TransitionRoomSequence(GameManager* manager, TransitionBox transition)
     : Sequence(manager), transition(transition) {
     category = "loader";
 }
@@ -24,13 +24,13 @@ void TransitionRoomSequence::action() {
         }
     } else if (switch_step == 1) {
         manager->loading = true;
-        SceneMgr.change_scene(transition->destination_scene);
+        SceneMgr.change_scene(transition.destination_scene);
         next_step();
     } else if (switch_step == 2) {
         if (time == 0) {
-            Player.refresh(transition->destination_pos);
+            Player.refresh(transition.destination_pos);
             Player.collide_modifiers();
-            Cam.refresh(transition->destination_pos);
+            Cam.refresh(transition.destination_pos);
             manager->loading = false;
         }
         time += 1;

@@ -30,5 +30,5 @@ void GameManager::manage() {
 
 void GameManager::transition_scene(TransitionBox* trans) {
     allow_events = false;
-    add_sequence(new TransitionRoomSequence(this, trans));
+    add_sequence(new TransitionRoomSequence(this, *trans));
 }
